@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>⚠️ SYSTEM ALERT</title>
+<style>
+body {
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  overflow: hidden;
+}
+#box {
+  border: 2px solid red;
+  padding: 20px;
+  width: 90%;
+  max-width: 600px;
+  margin: 100px auto;
+  text-align: center;
+  animation: shake 0.2s infinite;
+}
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 2px); }
+}
+.progress {
+  width: 100%;
+  background: #222;
+  margin-top: 20px;
+}
+.bar {
+  width: 0%;
+  height: 20px;
+  background: red;
+}
+.small {
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <h1>⚠️ VIRUS DÉTECTÉ ⚠️</h1>
+  <p>Injection du module : <span id="file">core.sys</span></p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="percent">0%</p>
+  <p class="small">(Simulation visuelle – aucun vrai virus)</p>
+</div>
+
+<script>
+const files = ["core.sys", "memory.dll", "brain.exe", "windows_panic.vbs", "oops.txt"];
+let i = 0;
+let p = 0;
+
+setInterval(() => {
+  document.getElementById("file").textContent =
+    files[Math.floor(Math.random() * files.length)];
+}, 400);
+
+const interval = setInterval(() => {
+  if (p >= 100) {
+    clearInterval(interval);
+    document.body.innerHTML = `
+      <div style="color:white;text-align:center;margin-top:150px">
+        <h1>😂 PRANK</h1>
+        <p>Aucun virus. Juste un site troll.</p>
+      </div>`;
+  } else {
+    p += Math.floor(Math.random() * 10);
+    if (p > 100) p = 100;
+    document.getElementById("bar").style.width = p + "%";
+    document.getElementById("percent").textContent = p + "%";
+  }
+}, 500);
+</script>
+
+</body>
+</html>
